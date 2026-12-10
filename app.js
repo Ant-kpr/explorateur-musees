@@ -30,8 +30,8 @@ const form = document.querySelector('#recherche');
 const searchInput = document.querySelector('#champ-recherche');
 const detail = document.querySelector('#detail');
 const departmentSelect = document.querySelector('#departement');
-const sortButton = document.querySelector('#trier');
-const clearButton = document.querySelector('#effacer-recherche');
+const sortButton = document.querySelector('#tri');
+const clearButton = document.querySelector('#effacer');
 const favoritesSummary = document.querySelector('#favoris');
 const stateBox = document.querySelector('#etat');
 
