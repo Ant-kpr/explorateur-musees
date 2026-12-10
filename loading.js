@@ -18,4 +18,4 @@ export async function loadMuseums(url) {
   const answer = await response.json();
   // Le tableau des musées est dans la propriété data
   return answer.data;
-}node --test projet-1-us4.test.js
+}
