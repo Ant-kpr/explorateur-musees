@@ -3,6 +3,7 @@
 // The two import lines are already written: they bring the data and the functions of logic.js
 // (modules are explained in week 10). Open the page with Live Preview, never with a double click.
 // api.js construit l'adresse de la requête
+import { MUSEUMS } from './data/musees-bretagne.js';
 import { buildMuseumsUrl } from './api.js';
 // loading.js demande les musées à cette adresse
 import { loadMuseums } from './loading.js';
@@ -34,6 +35,7 @@ const sortButton = document.querySelector('#tri');
 const clearButton = document.querySelector('#effacer');
 const favoritesSummary = document.querySelector('#favoris');
 const stateBox = document.querySelector('#etat');
+const departmentSummary = document.querySelector('#comptage');
 
 // US-1 — la liste (live coding du jeudi) :
 // TODO 1 : sélectionnez le résumé (#resume) et la liste (#liste).
@@ -154,6 +156,7 @@ function updateDepartments() {
     option.textContent = department;
     departmentSelect.append(option);
   }
+  departmentSummary.textContent = departments.map((department) => `${department} : ${counts[department]}`).join(' · ');
 }
 
 // T2 : le bouton qui efface la recherche
@@ -192,6 +195,7 @@ async function start() {
   // L'état chargement : le visiteur sait que ça arrive
   stateBox.textContent = 'Chargement des musées...';
   stateBox.hidden = false;
+  favoritesSummary.textContent = favoritesLabel(favorites.length);
 
   // try : si la requête échoue, on saute au catch
   try {
@@ -199,9 +203,12 @@ async function start() {
     const received = await loadMuseums(buildMuseumsUrl());
 
     // null : le serveur a répondu par une erreur
-    if (received === null) {
+    if (!Array.isArray(received)) {
       // Un message clair pour le visiteur
-      stateBox.textContent = 'Serveur en panne. Réessayez plus tard.';
+      stateBox.textContent = 'Serveur en panne. Affichage de la copie locale.';
+      museums = MUSEUMS;
+      updateDepartments();
+      updateSearch();
       return;
     }
 
@@ -224,7 +231,10 @@ async function start() {
     console.error(error);
 
     // Pas de réponse : un message clair
-    stateBox.textContent = 'Pas de connexion. Rechargez la page.';
+    stateBox.textContent = 'Pas de connexion à l’API. Affichage de la copie locale.';
+    museums = MUSEUMS;
+    updateDepartments();
+    updateSearch();
   }
 }
 
