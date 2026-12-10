@@ -111,3 +111,35 @@ input:focus-visible {
 .pied {
   font-size: 0.9rem;
 }
+
+/* L'état du chargement : un message bien visible */
+.etat {
+  /* De l'espace autour du texte */
+  padding: var(--espace-2);
+  /* En gras */
+  font-weight: 700;
+  /* Un fond gris clair */
+  background: var(--couleur-surface);
+  /* Un trait bleu à gauche */
+  border-left: 4px solid var(--couleur-accent);
+}
+
+#departement {
+  padding: 0.5rem;
+  font: inherit;
+  color: var(--couleur-texte);
+  background-color: #f0f0f0;
+  border: 2px solid var(--couleur-bordure);
+  border-radius: 6px;
+  cursor: pointer;
+}
+#departement:focus-visible {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 2px;
+}
+.suprim-ligne {
+  margin-top: 0.75rem;
+}
+#tri {
+  margin-top: 0.75rem;
+}
