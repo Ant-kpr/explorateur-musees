@@ -112,6 +112,61 @@ input:focus-visible {
   font-size: 0.9rem;
 }
 
+
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-1);
+}
+
+.outils select {
+  padding: var(--espace-1);
+  font: inherit;
+  border: 2px solid var(--couleur-bordure);
+  border-radius: 6px;
+}
+
+.suprim-ligne {
+  margin-top: var(--espace-2);
+}
+
+.liste li {
+  display: flex;
+  gap: var(--espace-1);
+  align-items: stretch;
+}
+
+.liste li button.choisi {
+  color: #ffffff;
+  background: var(--couleur-accent);
+  border-color: var(--couleur-accent);
+}
+
+.liste li button.favori,
+#effacer,
+#tri {
+  width: auto;
+  color: var(--couleur-accent);
+  background: var(--couleur-fond);
+  border-color: var(--couleur-accent);
+}
+
+.liste li button.favori {
+  flex-shrink: 0;
+  text-align: center;
+}
+
+#comptage {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 35rem) {
+  .liste li {
+    flex-wrap: wrap;
+  }
+}
+
 /* L'état du chargement : un message bien visible */
 .etat {
   /* De l'espace autour du texte */
@@ -137,9 +192,4 @@ input:focus-visible {
   outline: 3px solid var(--couleur-accent);
   outline-offset: 2px;
 }
-.suprim-ligne {
-  margin-top: 0.75rem;
-}
-#tri {
-  margin-top: 0.75rem;
-}
+
