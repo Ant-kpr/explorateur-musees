@@ -3,8 +3,19 @@
 <!-- Write this README in English. Keep it short and up to date. -->
 
 ## What it does
+A page to browse the museums of Brittany: search by name or city,
+open the details of a museum. The data comes from an open API.
 
-<!-- One or two sentences: what a visitor can do with this page. -->
+## Features
+- US-1: list of museums (name and city), with a summary
+- US-2: search by name or city
+- US-3: details of a museum, usable with the keyboard
+- US-4: live data from the API, with a clear message if it fails
+
+
+## Screenshots
+![Desktop view, 1280 px](captures/web.png)
+![Mobile view, 375 px](captures/mobile.png)
 
 ## Data source and licence
 
@@ -19,7 +30,8 @@ Open the folder in VS Code, then open `index.html` with Live Preview.
 ## Tests
 
 `node --test projet-1.test.js`
+`npx vitest run`
 
 ## AI usage
 
-<!-- Tools used and what for, or "none". -->
+none
