@@ -1,3 +1,4 @@
+
 /* Project #1 — a simple, readable style. Change it as you like. */
 *,
 *::before,
@@ -112,7 +113,6 @@ input:focus-visible {
   font-size: 0.9rem;
 }
 
-
 .outils {
   display: flex;
   flex-wrap: wrap;
@@ -132,9 +132,14 @@ input:focus-visible {
 }
 
 .liste li {
-  display: flex;
-  gap: var(--espace-1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: stretch;
+  gap: var(--espace-1);
+}
+
+.liste li .detail {
+  grid-column: 1 / -1;
 }
 
 .liste li button.choisi {
@@ -161,12 +166,6 @@ input:focus-visible {
   font-size: 0.9rem;
 }
 
-@media (max-width: 35rem) {
-  .liste li {
-    flex-wrap: wrap;
-  }
-}
-
 /* L'état du chargement : un message bien visible */
 .etat {
   /* De l'espace autour du texte */
@@ -188,8 +187,22 @@ input:focus-visible {
   border-radius: 6px;
   cursor: pointer;
 }
+
 #departement:focus-visible {
   outline: 3px solid var(--couleur-accent);
   outline-offset: 2px;
 }
 
+@media (max-width: 35rem) {
+  .liste li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .liste li .detail {
+    grid-column: 1;
+  }
+
+  .liste li button.favori {
+    width: 100%;
+  }
+}

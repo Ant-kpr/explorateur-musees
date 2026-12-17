@@ -22,7 +22,7 @@ import {
 
 // Le tableau des musées : vide avant la réponse
 let museums = [];
-let favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));;
+let favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));
 let chosenButton = null;
 let sortOrder = '';
 
@@ -31,7 +31,6 @@ const summary = document.querySelector('#resume');
 const list = document.querySelector('#liste');
 const form = document.querySelector('#recherche');
 const searchInput = document.querySelector('#champ-recherche');
-const detail = document.querySelector('#detail');
 const departmentSelect = document.querySelector('#departement');
 const sortButton = document.querySelector('#tri');
 const clearButton = document.querySelector('#effacer');
@@ -54,16 +53,16 @@ function choose(button) {
   button.classList.add('choisi');
 }
 
-function showDetail(id) {
+function showDetail(id, detailBox) {
   const museum = findMuseum(museums, id);
 
-  detail.replaceChildren();
+  detailBox.replaceChildren();
 
   if (!museum) return;
 
   const title = document.createElement('h2');
   title.textContent = museum.Nom_officiel;
-  detail.append(title);
+  detailBox.append(title);
 
   const information = [
     ['Ville', museum.Ville],
@@ -76,13 +75,12 @@ function showDetail(id) {
   for (const [label, value] of information) {
     const paragraph = document.createElement('p');
     paragraph.textContent = `${label} : ${value || 'Non renseigné'}`;
-    detail.append(paragraph);
+    detailBox.append(paragraph);
   }
 }
 
 function showMuseums(displayedMuseums) {
   list.replaceChildren();
-  detail.replaceChildren();
   chosenButton = null;
 
   // Le compteur affiche le nombre de résultats
@@ -95,10 +93,20 @@ function showMuseums(displayedMuseums) {
     button.type = 'button';
     button.textContent = museumLabel(museum);
 
+    const detailBox = document.createElement('div');
+    detailBox.classList.add('detail');
+
     button.addEventListener('click', () => {
-      showDetail(museum.Identifiant);
-      choose(button);
-    });
+  if (chosenButton === button) {
+    detailBox.replaceChildren();
+    button.classList.remove('choisi');
+    chosenButton = null;
+    return;
+  }
+
+  showDetail(museum.Identifiant, detailBox);
+  choose(button);
+});
 
     const favoriteButton = document.createElement('button');
     favoriteButton.type = 'button';
@@ -119,7 +127,7 @@ function showMuseums(displayedMuseums) {
       favoritesSummary.textContent = favoritesLabel(favorites.length);
     });
 
-    item.append(button, favoriteButton);
+    item.append(button, favoriteButton, detailBox);
     list.append(item);
   }
 }
