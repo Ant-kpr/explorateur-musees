@@ -5,6 +5,8 @@
 // api.js construit l'adresse de la requête
 import { MUSEUMS } from './data/musees-bretagne.js';
 import { buildMuseumsUrl } from './api.js';
+// favorites.js relit les favoris enregistrés (US-7)
+import { FAVORITES_KEY, readFavorites } from './favorites.js';
 // loading.js demande les musées à cette adresse
 import { loadMuseums } from './loading.js';
 import {
@@ -20,7 +22,7 @@ import {
 
 // Le tableau des musées : vide avant la réponse
 let museums = [];
-let favorites = [];
+let favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));;
 let chosenButton = null;
 let sortOrder = '';
 
@@ -108,7 +110,8 @@ function showMuseums(displayedMuseums) {
 
     favoriteButton.addEventListener('click', () => {
       favorites = toggleFavorite(favorites, museum.Identifiant);
-
+      // US-7 : le tableau en JSON, rangé sous la clé du projet
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
       favoriteButton.textContent = favorites.includes(museum.Identifiant)
         ? 'Retirer des favoris'
         : 'Ajouter aux favoris';
